@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>aicheck</AssemblyName>
+    <RootNamespace>AiChangeCheck</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>aicheck</ToolCommandName>
+    <PackageId>AiChangeCheck</PackageId>
+    <Title>aicheck</Title>
+    <Authors>Aram T.</Authors>
+    <Copyright>Copyright (c) 2026 Aram T.</Copyright>
+    <Description>Shows which parts of an AI-written C# change need a human look before you commit: removed authorisation, weakened tests, broken public methods, hidden errors and new packages. Runs locally, uses no AI and sends no code anywhere.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/aramtiraturyan/ai-change-check</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/aramtiraturyan/ai-change-check</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>csharp;code-review;ai;ai-generated-code;roslyn;static-analysis;sarif;git;cli</PackageTags>
+    <PackageReleaseNotes>https://github.com/aramtiraturyan/ai-change-check/blob/main/CHANGELOG.md</PackageReleaseNotes>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <None Include="../../icon.png" Pack="true" PackagePath="/" />
+    <InternalsVisibleTo Include="AiChangeCheck.Tests" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.0.0" />
+  </ItemGroup>
+
+</Project>

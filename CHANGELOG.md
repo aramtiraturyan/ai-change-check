@@ -1,0 +1,10 @@
+# Changelog
+
+## 1.0.0
+
+First release.
+
+- Five checks: public API, authorisation, weaker tests, hidden errors and packages
+- Compares uncommitted changes, or a whole branch with `--base`
+- Text, JSON and SARIF reports, and `--fail-on` for build pipelines
+- Settings in `.aicheck.json`

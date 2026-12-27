@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AiChangeCheck/AiChangeCheck.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AiChangeCheck.Tests/AiChangeCheck.Tests.csproj" />
+  </Folder>
+</Solution>
