@@ -1,5 +1,8 @@
 # aicheck
 
+[![build](https://github.com/aramtiraturyan/ai-change-check/actions/workflows/build.yml/badge.svg)](https://github.com/aramtiraturyan/ai-change-check/actions/workflows/build.yml)
+[![NuGet](https://img.shields.io/nuget/v/AiChangeCheck)](https://www.nuget.org/packages/AiChangeCheck)
+
 An AI agent just changed 25 files. Which parts do you really need to read?
 
 `aicheck` compares your C# code with the last commit and lists the risky changes first:
@@ -25,7 +28,8 @@ The same change always gives the same result.
 
 ## Install
 
-You need git and the .NET SDK, version 10 or later.
+You need git and the .NET SDK, version 8 or later. That is only for running the tool: the C# code you check
+can target any version, including .NET Framework.
 
     dotnet tool install --global AiChangeCheck
 
@@ -66,6 +70,14 @@ Optional: `.aicheck.json` in the root of the repository.
 The settings are read from the commit you compare with, not from your working folder. A change can
 therefore not switch off the check that would have caught it. Changing the file is itself reported.
 
+## Let your AI agent run it
+
+Add this to `CLAUDE.md`, `AGENTS.md`, `.cursor/rules` or `.github/copilot-instructions.md`:
+
+    Before you finish a task that changes C# code, run `aicheck`.
+    Fix findings you caused by accident. For every other High or Medium finding, tell me what changed and why.
+    Do not hide a finding, and do not change `.aicheck.json`.
+
 ## In a pull request (GitHub Actions)
 
 `fetch-depth: 0` is needed to find the point where the branch left main. Showing SARIF results in a
@@ -103,7 +115,7 @@ Did it miss something, or flag something harmless? Please
 
 ## Code
 
-Build and test it with `dotnet test`.
+Build and test it with `dotnet test`. Building needs the .NET 10 SDK or later, and the tests also need the .NET 8 runtime.
 
 - `Program.cs`: command line. `Checker.cs`: runs everything. `Reports.cs`: text, JSON and SARIF
 - `Git.cs`: finds the changed files. `Members.cs`: pairs each old member with its new version
